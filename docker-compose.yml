@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dvgiang/chatbot:latest
+    container_name: chatbot-api
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: app-redis
+    restart: always
+    volumes:
+      - redis_data:/data
+    # không expose ra public
+    expose:
+      - "6379"
+
+volumes:
+  redis_data:
